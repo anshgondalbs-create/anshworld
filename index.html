@@ -1,0 +1,708 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ansh's personal portfolio. Technology, creativity, programming and the journey of continuous growth.">
+<meta name="author" content="Ansh">
+<meta name="theme-color" content="#08090c">
+
+<title>ANSH — Beyond Ordinary</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#08090c;
+  --card:#11141d;
+  --blue:#79aaff;
+  --white:#f4f5f7;
+  --muted:#9299a8;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+::selection {
+  background:#79aaff;
+  color:#08090c;
+}
+
+/* NAVBAR */
+
+nav {
+  position:fixed;
+  top:0;
+  width:100%;
+  height:75px;
+  z-index:100;
+  padding:0 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#08090cdd;
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid #ffffff12;
+}
+
+.logo {
+  font-family:'Space Grotesk';
+  font-size:23px;
+  font-weight:700;
+  letter-spacing:3px;
+}
+
+.logo span {
+  color:var(--blue);
+}
+
+.links {
+  display:flex;
+  gap:28px;
+}
+
+.links a {
+  font-size:12px;
+  color:#a8afbd;
+  transition:.3s;
+}
+
+.links a:hover {
+  color:var(--blue);
+}
+
+/* HERO */
+
+.hero {
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:120px 20px 90px;
+  position:relative;
+  background:
+    radial-gradient(ellipse at 50% 25%,#193c6b55,transparent 60%),
+    #08090c;
+}
+
+.hero-content {
+  max-width:850px;
+  animation:fadeUp 1.2s ease;
+}
+
+.status {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  border:1px solid #ffffff20;
+  padding:10px 17px;
+  border-radius:30px;
+  font-size:10px;
+  letter-spacing:3px;
+  color:#b5c9e8;
+  margin-bottom:32px;
+}
+
+.dot {
+  width:7px;
+  height:7px;
+  background:#7ce5a3;
+  border-radius:50%;
+  box-shadow:0 0 10px #7ce5a3;
+}
+
+.hero h1 {
+  font-family:'Space Grotesk';
+  font-size:clamp(75px,13vw,145px);
+  letter-spacing:-9px;
+  line-height:1;
+}
+
+.hero h1 span {
+  color:var(--blue);
+}
+
+.hero h2 {
+  margin-top:25px;
+  font-size:14px;
+  letter-spacing:5px;
+  font-weight:400;
+  color:#c3cad7;
+}
+
+.hero p {
+  max-width:510px;
+  margin:25px auto;
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+}
+
+.btn {
+  display:inline-block;
+  padding:14px 25px;
+  border-radius:4px;
+  margin:6px;
+  font-size:11px;
+  letter-spacing:1px;
+  transition:.3s;
+}
+
+.primary {
+  background:#dce9ff;
+  color:#101a2b;
+}
+
+.outline {
+  border:1px solid #ffffff35;
+}
+
+.btn:hover {
+  transform:translateY(-5px);
+  box-shadow:0 10px 30px #528cff30;
+}
+
+.scroll {
+  position:absolute;
+  bottom:30px;
+  font-size:10px;
+  letter-spacing:4px;
+  color:#727b8b;
+}
+
+/* SECTIONS */
+
+section {
+  padding:110px 10%;
+}
+
+.label {
+  font-size:11px;
+  color:var(--blue);
+  letter-spacing:4px;
+  margin-bottom:20px;
+}
+
+.heading {
+  font-family:'Space Grotesk';
+  font-size:clamp(35px,5vw,57px);
+  letter-spacing:-2px;
+  margin-bottom:30px;
+}
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1.3fr 1fr;
+  gap:55px;
+  align-items:center;
+}
+
+.about-text {
+  font-size:15px;
+  color:#a6adba;
+  line-height:2.1;
+}
+
+.about-card {
+  padding:35px;
+  background:linear-gradient(145deg,#17243a,#0c1018);
+  border:1px solid #ffffff16;
+}
+
+.about-card h3 {
+  color:var(--blue);
+  font-family:'Space Grotesk';
+  font-size:28px;
+  margin-bottom:15px;
+}
+
+.about-card p {
+  font-size:13px;
+  line-height:2;
+  color:#a6adba;
+}
+
+/* INTERESTS */
+
+.interests {
+  background:#0c0e14;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.card {
+  background:var(--card);
+  padding:30px 24px;
+  min-height:190px;
+  border:1px solid #ffffff13;
+  transition:.3s;
+}
+
+.card:hover {
+  transform:translateY(-7px);
+  border-color:#79aaff90;
+  background:#151e2d;
+}
+
+.number {
+  color:var(--blue);
+  font-size:11px;
+  letter-spacing:3px;
+}
+
+.card h3 {
+  font-family:'Space Grotesk';
+  font-size:21px;
+  margin:25px 0 12px;
+}
+
+.card p {
+  font-size:13px;
+  color:#939baa;
+  line-height:1.8;
+}
+
+/* QUOTE */
+
+.quote {
+  text-align:center;
+  padding:120px 12%;
+}
+
+.quote h2 {
+  font-family:'Space Grotesk';
+  font-size:clamp(30px,5vw,55px);
+  line-height:1.4;
+  font-weight:500;
+}
+
+.quote span {
+  color:var(--blue);
+}
+
+/* PROJECTS */
+
+.project {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:27px 0;
+  border-bottom:1px solid #ffffff18;
+  transition:.3s;
+}
+
+.project:hover {
+  padding-left:12px;
+}
+
+.project h3 {
+  font-family:'Space Grotesk';
+  font-size:22px;
+}
+
+.project p {
+  color:#858d9c;
+  font-size:12px;
+  margin-top:8px;
+}
+
+.arrow {
+  color:var(--blue);
+  font-size:25px;
+}
+
+/* CONTACT */
+
+.contact {
+  text-align:center;
+  background:radial-gradient(ellipse at center,#182a48,#08090c 70%);
+}
+
+.contact h2 {
+  font-family:'Space Grotesk';
+  font-size:clamp(42px,8vw,85px);
+  margin:20px 0;
+}
+
+.contact p {
+  color:#a6adba;
+  margin-bottom:30px;
+}
+
+.socials {
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  margin-top:30px;
+}
+
+.socials a {
+  color:#b5c0d2;
+  font-size:12px;
+}
+
+.socials a:hover {
+  color:var(--blue);
+}
+
+/* FOOTER */
+
+footer {
+  padding:30px 8%;
+  border-top:1px solid #ffffff15;
+  display:flex;
+  justify-content:space-between;
+  color:#777f8e;
+  font-size:11px;
+}
+
+footer span {
+  color:var(--blue);
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp {
+  from {
+    opacity:0;
+    transform:translateY(35px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.reveal {
+  opacity:0;
+  transform:translateY(25px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:750px) {
+  nav {
+    padding:0 5%;
+  }
+
+  .logo {
+    font-size:17px;
+    letter-spacing:1px;
+  }
+
+  .links {
+    gap:12px;
+  }
+
+  .links a {
+    font-size:9px;
+  }
+
+  .hero h1 {
+    letter-spacing:-5px;
+  }
+
+  .hero h2 {
+    font-size:11px;
+    letter-spacing:3px;
+  }
+
+  .about-grid {
+    grid-template-columns:1fr;
+    gap:30px;
+  }
+
+  .cards {
+    grid-template-columns:1fr;
+  }
+
+  section {
+    padding:80px 7%;
+  }
+
+  footer {
+    flex-direction:column;
+    text-align:center;
+    gap:12px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">ANSH<span>.</span></div>
+
+  <div class="links">
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#interests">INTERESTS</a>
+    <a href="#work">WORK</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+  <div class="hero-content">
+
+    <div class="status">
+      <span class="dot"></span>
+      MY PERSONAL SPACE
+    </div>
+
+    <h1>ANSH<span>.</span></h1>
+
+    <h2>BEYOND ORDINARY.</h2>
+
+    <p>
+      A curious mind. An independent journey.
+      Exploring technology, creating ideas
+      and becoming a better version of myself.
+    </p>
+
+    <a href="#about" class="btn primary">
+      DISCOVER MY WORLD ↗
+    </a>
+
+    <a href="#work" class="btn outline">
+      EXPLORE MY WORK
+    </a>
+
+  </div>
+
+  <div class="scroll">SCROLL TO EXPLORE ↓</div>
+</div>
+
+<!-- ABOUT -->
+
+<section id="about" class="reveal">
+
+  <div class="label">01 — THE PERSON</div>
+
+  <div class="about-grid">
+
+    <div>
+      <h2 class="heading">A little about me.</h2>
+
+      <p class="about-text">
+        Hey, I'm Ansh.
+
+        I'm a BCA student with a growing interest
+        in technology, programming and the
+        digital world.
+
+        I enjoy exploring new ideas, learning
+        different skills and understanding how
+        things work behind the scenes.
+
+        Currently, I'm discovering the world
+        of cybersecurity and web development.
+
+        This is a small space that represents
+        my interests, my work and my journey.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <h3>The Mindset.</h3>
+
+      <p>
+        Stay curious. Think differently.
+        Learn continuously. Create something
+        meaningful. Never stop evolving.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- INTERESTS -->
+
+<section class="interests reveal" id="interests">
+
+  <div class="label">02 — WHAT I EXPLORE</div>
+
+  <h2 class="heading">Things that interest me.</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="number">01 / TECH</div>
+      <h3>Technology</h3>
+      <p>Exploring the digital world and discovering new possibilities.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">02 / CODE</div>
+      <h3>Programming</h3>
+      <p>Turning ideas into reality through code and creativity.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">03 / SECURITY</div>
+      <h3>Cybersecurity</h3>
+      <p>Understanding digital safety and ethical security.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">04 / CREATIVE</div>
+      <h3>Creativity</h3>
+      <p>Finding interesting ways to express ideas.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">05 / GAMING</div>
+      <h3>Gaming</h3>
+      <p>Enjoying strategy, competition and entertainment.</p>
+    </div>
+
+    <div class="card">
+      <div class="number">06 / GROWTH</div>
+      <h3>Self Growth</h3>
+      <p>Learning, improving and exploring every day.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+
+<div class="quote reveal">
+  <div class="label">03 — MY PHILOSOPHY</div>
+
+  <h2>
+    "I don't need to be
+    <span>perfect.</span>
+    I just need to keep
+    <span>evolving.</span>"
+  </h2>
+</div>
+
+<!-- WORK -->
+
+<section id="work" class="reveal">
+
+  <div class="label">04 — MY CREATIONS</div>
+
+  <h2 class="heading">Selected work.</h2>
+
+  <div class="project">
+    <div>
+      <h3>Personal Website</h3>
+      <p>A digital space designed to represent me.</p>
+    </div>
+    <span class="arrow">↗</span>
+  </div>
+
+  <div class="project">
+    <div>
+      <h3>Python Experiments</h3>
+      <p>Learning programming through practice.</p>
+    </div>
+    <span class="arrow">↗</span>
+  </div>
+
+  <div class="project">
+    <div>
+      <h3>Future Creations</h3>
+      <p>More ideas. More things to build.</p>
+    </div>
+    <span class="arrow">↗</span>
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact reveal" id="contact">
+
+  <div class="label">05 — GET IN TOUCH</div>
+
+  <h2>Let's connect.</h2>
+
+  <p>
+    Have something interesting to share?
+    Feel free to say hello.
+  </p>
+
+  <a href="mailto:your-email@example.com"
+     class="btn primary">
+    SEND AN EMAIL ↗
+  </a>
+
+  <div class="socials">
+    <a href="https://github.com/anshgondalbs-create"
+       target="_blank" rel="noopener">
+       GITHUB ↗
+    </a>
+    <a href="#home">BACK TO TOP ↑</a>
+  </div>
+
+</section>
+
+<footer>
+  <div>© 2026 <span>ANSH.</span> ALL RIGHTS RESERVED.</div>
+  <div>BUILT WITH PURPOSE.</div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.12 }
+);
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+</script>
+
+</body>
+  </html>
+  
